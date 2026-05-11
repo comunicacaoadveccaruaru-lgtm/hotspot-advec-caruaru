@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internet hotspot - Log in</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap animated fadeIn">
+                <form name="login" action="$(link-login-only)" method="post" onsubmit="return validateForm()">
+                    <label>
+                        <img class="ico" src="img/user.svg" alt="#" />
+                        <input name="username" type="hidden" value="teste" placeholder="Username" />
+                    </label>
+                    <label>
+                        <img class="ico" src="img/user.svg" alt="#" />
+                        <input name="name" type="text" placeholder="Nome" required />
+                    </label>
+                    <label>
+                        <img class="ico" src="img/user.svg" alt="#" />
+                        <input name="email" type="text" placeholder="Email" required />
+                        <span id="email-error" style="color: red; display: none;">Email inválido</span>
+                    </label>
+                    <label>
+                        <img class="ico" src="img/user.svg" alt="#" />
+                        <input name="phone" type="text" placeholder="Telefone" required />
+                        <span id="phone-error" style="color: red; display: none;">Telefone inválido</span>
+                    </label>
+                    <input type="submit" value="Connect" />
+                </form>
+                <p class="info bt">Powered by MikroTik RouterOS</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function changeUsername() {
+			var name = document.getElementsByName("name")[0].value.toUpperCase();
+			var email = document.getElementsByName("email")[0].value.toLowerCase();
+            var phone = document.getElementsByName("phone")[0].value;
+            document.getElementsByName("username")[0].value = "!==" + name + "," + email + "," + phone+ "==!";
+        }
+
+        function validateForm() {
+            var name = document.getElementsByName("name")[0].value;
+            var email = document.getElementsByName("email")[0].value;
+            var phone = document.getElementsByName("phone")[0].value;
+
+            var emailError = document.getElementById("email-error");
+            var phoneError = document.getElementById("phone-error");
+
+            var emailValid = validateEmail(email);
+            var phoneValid = validatePhone(phone);
+
+            if (!emailValid) {
+                emailError.style.display = "inline";
+            } else {
+                emailError.style.display = "none";
+            }
+
+            if (!phoneValid) {
+                phoneError.style.display = "inline";
+            } else {
+                phoneError.style.display = "none";
+            }
+
+            if (name && emailValid && phoneValid) {
+                changeUsername();
+                return true;
+            }
+
+            return false;
+        }
+
+        function validateEmail(email) {
+            var re = /\S+@\S+\.\S+/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            var re = /^\(\d{2}\)\s9\s\d{4}-\d{4}$/;
+            return re.test(phone);
+        }
+
+        document.getElementsByName("phone")[0].addEventListener("input", function (e) {
+            var x = e.target.value.replace(/\D/g, "").match(/(\d{0,2})(\d{0,1})(\d{0,4})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : "(" + x[1] + ") " + x[2] + (x[3] ? " " + x[3] : "") + (x[4] ? "-" + x[4] : "");
+        });
+    </script>
+</body>
+</html>
